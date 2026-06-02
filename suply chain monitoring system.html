@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<title>Supply Chain Monitoring System</title>
+<style>
+body{margin:0;font-family:'Inter', 'Segoe UI', sans-serif;background:radial-gradient(circle at top left,#9fc7ff 0%,#6b8edb 25%,#40588c 55%,#1f2f56 100%);color:#ffffff;min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:'';position:fixed;top:-150px;left:-150px;width:420px;height:420px;background:rgba(255,255,255,.16);filter:blur(80px);pointer-events:none}
+body::after{content:'';position:fixed;bottom:-120px;right:-120px;width:320px;height:320px;background:rgba(92,190,255,.14);filter:blur(80px);pointer-events:none}
+.sidebar{position:fixed;left:0;top:0;width:280px;height:100%;background:rgba(255,255,255,0.1);color:#f3f8ff;padding:26px;box-shadow:4px 0 40px rgba(0,0,0,.18);backdrop-filter:blur(22px);border-right:1px solid rgba(255,255,255,.18)}
+.sidebar h2{color:#eef6ff;margin:0 0 12px;font-size:1.45rem}
+.sidebar p{color:rgba(239,246,255,.78);margin-bottom:24px}
+.sidebar a{display:block;color:#f4f9ff;text-decoration:none;padding:12px 16px;border-radius:18px;margin:10px 0;transition:background .25s ease,transform .25s ease}
+.sidebar a:hover{background:rgba(255,255,255,.16);transform:translateX(4px)}
+.main{margin-left:300px;padding:30px}
+.header{background:rgba(255,255,255,0.14);padding:28px;border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(24px)}
+.header-main{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:flex-start}
+.header-main div{min-width:240px}
+.header h1{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:2.35rem;letter-spacing:.04em;text-transform:uppercase;font-weight:800}
+.header p{margin:.75rem 0 0;color:rgba(255,255,255,.8);max-width:720px;line-height:1.55;font-family:'Inter',sans-serif;font-weight:500}
+.header-toolbar{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.header-toolbar input{flex:1 1 320px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;padding:14px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);border-radius:16px;font-family:'Inter',sans-serif}
+.header-toolbar button{background:linear-gradient(135deg,#5da3ff,#2b69d8);border:0;min-width:150px;padding:14px 18px;color:white;border-radius:16px;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700}
+.header-toolbar button:hover{transform:translateY(-2px);box-shadow:0 18px 30px rgba(43,105,216,.35)}
+.example-note{margin-top:16px;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.12);color:#e9f2ff;font-size:0.98rem;line-height:1.6;border:1px solid rgba(255,255,255,.18);max-width:740px}
+.status-chip{margin-top:14px;padding:14px 18px;border-radius:20px;background:rgba(255,255,255,0.16);display:inline-flex;align-items:center;gap:12px;color:#eef5ff;box-shadow:0 10px 28px rgba(0,0,0,.14);backdrop-filter:blur(18px);font-family:'Inter',sans-serif;font-weight:600}
+.feature-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px}
+.feature-card{background:rgba(255,255,255,0.16);padding:22px;border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(20px)}
+.feature-card h3{margin:0 0 10px;font-size:1.05rem;color:#f7fbff}
+.feature-card p{margin:0;color:rgba(237,245,255,.8);line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:24px}
+.card{background:rgba(255,255,255,0.14);padding:22px;border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.12);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(20px)}
+.dashboard-grid{display:grid;grid-template-columns:1fr 340px;gap:22px;margin-top:20px;align-items:start}
+.left-column{display:block}
+.activity-panel{background:rgba(255,255,255,0.08);padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.activity-panel h4{margin:0 0 10px;font-size:1.05rem;color:#f7fbff}
+.recent-list{list-style:none;padding:0;margin:0}
+.recent-list li{padding:10px 8px;border-radius:10px;margin-bottom:8px;background:rgba(255,255,255,0.04);color:rgba(255,255,255,.9)}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.stat{padding:12px;border-radius:12px;background:rgba(255,255,255,0.06);text-align:center}
+.section{background:rgba(255,255,255,0.16);margin-top:24px;padding:26px;border-radius:24px;color:#10254b;box-shadow:0 18px 40px rgba(0,0,0,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(20px)}
+.section h2{margin-top:0;color:#112547}
+input,select,button{padding:14px;margin:6px 0;border-radius:16px;border:1px solid rgba(255,255,255,.28);font-family:Segoe UI,sans-serif;outline:none;transition:box-shadow .2s ease,transform .2s ease,background .2s ease}
+input,select{background:rgba(255,255,255,.14);color:#10254b;box-shadow:inset 0 1px 4px rgba(0,0,0,.08)}
+button{background:linear-gradient(135deg,#4f78e8,#2670d6);color:white;cursor:pointer;box-shadow:0 15px 25px rgba(38,112,214,.27)}
+button:hover{background:linear-gradient(135deg,#5b88f2,#2f7ee4);transform:translateY(-1px)}
+button:active{transform:scale(.96)}
+button.click-animate{animation:button-press .18s ease forwards}
+@keyframes button-press{0%{transform:scale(1)}50%{transform:scale(.92)}100%{transform:scale(1)}}
+tr{transition:opacity .22s ease,transform .22s ease}
+tr.fade-in{opacity:0;transform:translateY(10px);animation:fadeInRow .32s ease forwards}
+@keyframes fadeInRow{to{opacity:1;transform:translateY(0)}}
+tr.removing{opacity:0;transform:translateX(20px)}
+table{width:100%;border-collapse:collapse;margin-top:16px}
+th,td{border-bottom:1px solid rgba(255,255,255,.18);padding:14px;text-align:left}
+th{background:rgba(255,255,255,.14);color:#10254b}
+.badge{padding:8px 14px;border-radius:28px;color:white;font-size:.95rem}
+.pending{background:#ff6b6b}
+.delivery{background:#7ba9ff}
+.done{background:#60c0ff}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<h2>🌿 Supply Chain Monitoring</h2>
+<p>Operational command center</p>
+<a href="#dashboard">Overview</a>
+<a href="#products">Inventory</a>
+<a href="#suppliers">Partners</a>
+<a href="#shipments">Routes</a>
+</div>
+
+<div class="main">
+<div class="header">
+<div class="header-main">
+<div>
+<h1>Supply Chain Monitoring System</h1>
+<p>An Internet-Based Supply Chain Monitoring System</p>
+</div>
+<div class="status-chip">📡 Realtime Monitoring</div>
+</div>
+<div class="header-toolbar">
+<input type="search" placeholder="Search inventory, suppliers, routes">
+<button onclick="animateButton(this);addProduct()">Add Inventory</button>
+<button onclick="animateButton(this);addShipment()">New Route</button>
+</div>
+<div class="example-note">Example: Customer <strong>PT. Nusantara Retail</strong> ordered <strong>Smart Supply Box</strong>.</div>
+<div class="feature-row">
+<div class="feature-card"><h3>Route Visibility</h3><p>All shipments are tracked in real-time.</p></div>
+<div class="feature-card"><h3>Performance Index</h3><p>97% on-time delivery rate</p></div>
+<div class="feature-card"><h3>Network Health</h3><p>System sync stable and current.</p></div>
+</div>
+</div>
+
+<div class="dashboard-grid">
+	<div class="left-column">
+		<div id="dashboard" class="cards">
+			<div class="card"><h2 id="pcount">0</h2><p>Inventory</p></div>
+			<div class="card"><h2 id="scount">0</h2><p>Partners</p></div>
+			<div class="card"><h2 id="shcount">0</h2><p>Routes</p></div>
+		</div>
+
+		<div id="products" class="section">
+<h2>Product Management</h2>
+<input id="pname" placeholder="Product Name">
+<button onclick="animateButton(this);addProduct()">Add Product</button>
+<table><thead><tr><th>Product</th><th>Action</th></tr></thead>
+<tbody id="productTable">
+<tr class="fade-in"><td>Smart Supply Box</td><td><button onclick="removeRowAnimated(this)">Delete</button></td></tr>
+</tbody></table>
+</div>
+
+<div id="suppliers" class="section">
+<h2>Supplier Management</h2>
+<input id="sname" placeholder="Supplier Name">
+<button onclick="animateButton(this);addSupplier()">Add Supplier</button>
+<table><thead><tr><th>Supplier</th><th>Action</th></tr></thead>
+<tbody id="supplierTable">
+<tr class="fade-in"><td>PT. Jaya Logistics</td><td><button onclick="removeRowAnimated(this)">Delete</button></td></tr>
+</tbody></table>
+</div>
+
+<div id="shipments" class="section">
+<h2>Shipment Tracking</h2>
+<input id="shipProduct" placeholder="Product">
+<input id="shipDest" placeholder="Customer Name">
+<select id="shipStatus">
+<option>Pending</option>
+<option>On Delivery</option>
+<option>Delivered</option>
+</select>
+<button onclick="animateButton(this);addShipment()">Add Shipment</button>
+
+<table>
+<thead>
+<tr><th>Product</th><th>Customer</th><th>Status</th><th>Action</th></tr>
+</thead>
+<tbody id="shipmentTable">
+<tr class="fade-in"><td>Smart Supply Box</td><td>PT. Nusantara Retail</td><td><span class="badge delivery">On Delivery</span></td><td><button onclick="removeRowAnimated(this)">Delete</button></td></tr>
+</tbody>
+</table>
+</div>
+
+	</div>
+	<aside class="activity-panel">
+		<h4>Activity</h4>
+		<div class="stat-grid">
+			<div class="stat"><div style="font-size:1.25rem" id="pcountSide">0</div><div style="font-size:.85rem">Inventory</div></div>
+			<div class="stat"><div style="font-size:1.25rem" id="scountSide">0</div><div style="font-size:.85rem">Partners</div></div>
+		</div>
+		<h4 style="margin-top:16px">Recent Events</h4>
+		<ul class="recent-list">
+			<li>Shipment #A102 dispatched to PT. Nusantara Retail</li>
+			<li>New inventory added: Smart Supply Box</li>
+			<li>Partner PT. Jaya Logistics confirmed pickup</li>
+		</ul>
+	</aside>
+
+	</div>
+
+<p style="text-align:center;margin-top:20px">© 2026 M. Leo Saputra - Supply Chain Monitoring System</p>
+</div>
+
+<script>
+function updateCounts(){
+	document.getElementById('pcount').innerText=document.querySelectorAll('#productTable tr').length;
+	document.getElementById('scount').innerText=document.querySelectorAll('#supplierTable tr').length;
+	document.getElementById('shcount').innerText=document.querySelectorAll('#shipmentTable tr').length;
+}
+
+// mirror counts into the side activity panel
+function updateSideCounts(){
+	const p=document.getElementById('pcount');
+	const s=document.getElementById('scount');
+	if(p && s){
+		const pSide=document.getElementById('pcountSide');
+		const sSide=document.getElementById('scountSide');
+		if(pSide) pSide.innerText = p.innerText;
+		if(sSide) sSide.innerText = s.innerText;
+	}
+}
+
+function animateButton(btn){
+	btn.classList.add('click-animate');
+	setTimeout(()=>btn.classList.remove('click-animate'),180);
+}
+
+function removeRowAnimated(btn){
+	const row = btn.closest('tr');
+	row.classList.add('removing');
+	setTimeout(()=>{row.remove(); updateCounts(); updateSideCounts();},220);
+}
+
+function addProduct(){
+	let v=document.getElementById('pname').value;
+	if(!v)return;
+	productTable.innerHTML+=`<tr class="fade-in"><td>${v}</td><td><button onclick="removeRowAnimated(this)">Delete</button></td></tr>`;
+	document.getElementById('pname').value='';
+	updateCounts(); updateSideCounts();
+}
+
+function addSupplier(){
+	let v=document.getElementById('sname').value;
+	if(!v)return;
+	supplierTable.innerHTML+=`<tr class="fade-in"><td>${v}</td><td><button onclick="removeRowAnimated(this)">Delete</button></td></tr>`;
+	document.getElementById('sname').value='';
+	updateCounts(); updateSideCounts();
+}
+
+function addShipment(){
+	let p=document.getElementById('shipProduct').value;
+	let d=document.getElementById('shipDest').value;
+	let s=document.getElementById('shipStatus').value;
+	if(!p||!d)return;
+	let cls=s=="Pending"?"pending":s=="On Delivery"?"delivery":"done";
+	shipmentTable.innerHTML+=`<tr class="fade-in"><td>${p}</td><td>${d}</td><td><span class="badge ${cls}">${s}</span></td><td><button onclick="removeRowAnimated(this)">Delete</button></td></tr>`;
+	document.getElementById('shipProduct').value='';
+	document.getElementById('shipDest').value='';
+	updateCounts(); updateSideCounts();
+}
+
+window.addEventListener('DOMContentLoaded', ()=>{ updateCounts(); updateSideCounts(); });
+</script>
+</body>
+</html>
